@@ -1,4 +1,4 @@
-type IconName = "pin" | "wifi" | "balcony" | "snow" | "kitchen" | "heart" | "arrow" | "star" | "check" | "train" | "river" | "coffee" | "close" | "chevron";
+export type IconName = "pin" | "wifi" | "balcony" | "snow" | "kitchen" | "heart" | "arrow" | "star" | "check" | "train" | "river" | "coffee" | "close" | "chevron" | "pavilion" | "leaf" | "moon" | "suitcase";
 
 export function Icon({ name, size = 22 }: { name: IconName; size?: number }) {
   const paths: Record<IconName, React.ReactNode> = {
@@ -16,6 +16,10 @@ export function Icon({ name, size = 22 }: { name: IconName; size?: number }) {
     coffee: <><path d="M4 8h13v6a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6V8Z"/><path d="M17 10h2a3 3 0 0 1 0 6h-2M8 3v2m4-2v2"/></>,
     close: <><path d="M5 5l14 14M19 5 5 19"/></>,
     chevron: <path d="m9 18 6-6-6-6"/>,
+    pavilion: <><path d="M4 10h16M6 10V7l6-4 6 4v3M7 10v9m5-9v9m5-9v9M4 21h16"/></>,
+    leaf: <><path d="M20 4C10 4 5 9 5 17c5 1 12-2 15-13Z"/><path d="M4 21c3-6 7-9 12-12"/></>,
+    moon: <><path d="M19 15.5A8 8 0 0 1 8.5 5a8 8 0 1 0 10.5 10.5Z"/><path d="m18 4 .5 1.2L20 6l-1.5.8L18 8l-.5-1.2L16 6l1.5-.8Z"/></>,
+    suitcase: <><rect x="4" y="7" width="16" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M8 11v5m8-5v5"/></>,
   };
   return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{paths[name]}</svg>;
 }
