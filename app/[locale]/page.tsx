@@ -3,12 +3,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Analytics } from "@/components/analytics";
-import { CookieBanner, CookieSettings, Gallery, Header, BookingLink } from "@/components/site-client";
+import { CookieBanner, CookieSettings, Gallery, Header, BookingLink, ContactEmail, ContactPhone } from "@/components/site-client";
 import { GuestReviews } from "@/components/guest-reviews";
 import { DiscoverPodebrady } from "@/components/discover-podebrady";
 import { Icon } from "@/components/icons";
 import { getDictionary, isLocale, type Locale } from "@/lib/i18n";
-import { BOOKING_URL, EMAIL, SITE_URL } from "@/lib/site";
+import { BOOKING_URL, SITE_URL } from "@/lib/site";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -53,7 +53,7 @@ export default async function LandingPage({ params }: Props) {
 
       <section className="section stay-cta-section"><div className="shell stay-cta"><span className="stay-cta-icon" aria-hidden="true"><Icon name="suitcase" size={34}/></span><div><h2>{d.final.title}</h2><p>{d.final.text}</p></div><BookingLink event="booking_click_final">{d.final.cta}<Icon name="arrow" size={19}/></BookingLink></div></section>
     </main>
-    <footer id="contact"><div className="shell footer-grid"><div><a className="footer-logo-wrap" href="#top" aria-label={`${d.brand.name}, ${d.brand.place}`}><Image className="footer-logo" src="/images/brand/logo-horizontal.png" alt={`${d.brand.name} ${d.brand.place}`} width={240} height={62}/></a><p>{d.footer.text}</p></div><div><h3>{d.footer.navigate}</h3><a href="#apartment">{d.nav.apartment}</a><a href="#gallery">{d.nav.gallery}</a><a href="#reviews">{d.nav.reviews}</a></div><div><h3>{d.footer.contact}</h3><a href={`mailto:${EMAIL}`}>{d.footer.email}</a><BookingLink event="booking_click_footer" className="footer-link">Booking.com</BookingLink></div><div><h3>{d.footer.social}</h3><span className="muted">Instagram · {d.common.comingSoon}</span><span className="muted">Facebook · {d.common.comingSoon}</span></div></div><div className="shell footer-bottom"><span>© {new Date().getFullYear()} Spa & Fountain. {d.footer.rights}</span><div><Link href={`/${locale}/privacy`}>{d.footer.privacy}</Link><CookieSettings>{d.footer.cookies}</CookieSettings></div></div></footer>
+    <footer id="contact"><div className="shell footer-grid"><div><a className="footer-logo-wrap" href="#top" aria-label={`${d.brand.name}, ${d.brand.place}`}><Image className="footer-logo" src="/images/brand/logo-horizontal.png" alt={`${d.brand.name} ${d.brand.place}`} width={240} height={62}/></a><p>{d.footer.text}</p></div><div><h3>{d.footer.navigate}</h3><a href="#apartment">{d.nav.apartment}</a><a href="#gallery">{d.nav.gallery}</a><a href="#reviews">{d.nav.reviews}</a><a href="#discover">{d.nav.podebrady}</a><a href="#contact">{d.nav.contact}</a></div><div><h3>{d.footer.contact}</h3><ContactEmail label={d.footer.email}/><ContactPhone label={d.footer.phone}/><BookingLink event="booking_click_footer" className="footer-link">Booking.com</BookingLink></div><div><h3>{d.footer.social}</h3><span className="muted">Instagram · {d.common.comingSoon}</span><span className="muted">Facebook · {d.common.comingSoon}</span></div></div><div className="shell footer-bottom"><span>© {new Date().getFullYear()} Spa & Fountain. {d.footer.rights}</span><div><Link href={`/${locale}/privacy`}>{d.footer.privacy}</Link><CookieSettings>{d.footer.cookies}</CookieSettings></div></div></footer>
     <div className="mobile-sticky"><BookingLink event="booking_click_sticky">{d.common.sticky}<Icon name="arrow" size={18}/></BookingLink></div>
     <CookieBanner d={d}/><Analytics/><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }}/>
   </>;
