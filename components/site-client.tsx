@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Icon } from "./icons";
 import { trackEvent } from "./analytics";
-import { apartmentImages, BOOKING_URL } from "@/lib/site";
+import { apartmentImages, BOOKING_URL, EMAIL, PHONE } from "@/lib/site";
 import type { Locale } from "@/lib/i18n";
 
 type Dictionary = ReturnType<typeof import("@/lib/i18n").getDictionary>;
@@ -55,3 +55,17 @@ export function CookieBanner({ d }: { d: Dictionary }) {
 }
 
 export function CookieSettings({ children }: { children: React.ReactNode }) { return <button className="footer-button" onClick={() => window.dispatchEvent(new Event("open-cookie-settings"))}>{children}</button>; }
+
+function TemporaryContact({ label, value, href }: { label: string; value: string; href: string }) {
+  const [visible, setVisible] = useState(false);
+  useEffect(() => {
+    if (!visible) return;
+    const timeout = window.setTimeout(() => setVisible(false), 10000);
+    return () => window.clearTimeout(timeout);
+  }, [visible]);
+  if (visible) return <a href={href}>{value}</a>;
+  return <button type="button" className="footer-button temporary-contact-button" onClick={() => setVisible(true)}>{label}</button>;
+}
+
+export function ContactEmail({ label }: { label: string }) { return <TemporaryContact label={label} value={EMAIL} href={`mailto:${EMAIL}`}/>; }
+export function ContactPhone({ label }: { label: string }) { return <TemporaryContact label={label} value={PHONE} href="tel:+420776810250"/>; }
